@@ -1,0 +1,43 @@
+plugins { id 'com.android.application' }
+
+// Opsi build (diisi jt.sh): -Pjt.harden=false untuk mode pengembangan, -Pjt.minify=false mematikan obfuscation,
+// -Pjt.cert=<SHA-256 tanda tangan> mengaktifkan pemeriksaan keaslian APK di dalam aplikasi.
+def jtHarden = (findProperty('jt.harden') ?: 'true').toString() == 'true'
+def jtMinify = (findProperty('jt.minify') ?: 'true').toString() == 'true'
+def jtCert = (findProperty('jt.cert') ?: '').toString().replace(':', '').toLowerCase()
+
+android {
+    namespace 'com.jartools.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.jartools.app'
+        minSdk 24
+        targetSdk 35
+        versionCode 8
+        versionName '2.3.0'
+        ndk { abiFilters 'arm64-v8a', 'x86_64' }
+        buildConfigField 'boolean', 'HARDENED', "${jtHarden}"
+        buildConfigField 'String', 'CERT_SHA256', "\"${jtCert}\""
+    }
+    buildFeatures { buildConfig true }
+    buildTypes {
+        debug {
+            debuggable !jtHarden
+            minifyEnabled jtHarden && jtMinify
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    packaging { jniLibs { useLegacyPackaging true } }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'com.google.android.material:material:1.13.0'
+    implementation 'androidx.activity:activity:1.11.0'
+    implementation 'io.github.junkfood02.youtubedl-android:library:0.18.1'
+    implementation 'io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1'
+}

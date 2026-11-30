@@ -1,0 +1,10 @@
+build/
+.gradle/
+local.properties
+*.apk
+*.jks
+*.keystore
+.android/
+app/src/main/assets/gallerydl/
+app/src/main/assets/upscale/
+app/src/main/jniLibs/
