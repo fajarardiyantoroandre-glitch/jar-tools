@@ -5,7 +5,7 @@ final class LicenseData{
     private LicenseData(){}
 
     /** Isi dengan alamat repositori GitHub setelah dipublikasikan, mis. "https://github.com/NAMA/jar-tools". */
-    static final String SOURCE_URL="";
+    static final String SOURCE_URL="https://github.com/fajarardiyantoroandre-glitch/jar-tools";
     static final String APP_LICENSE="GPL-3.0";
 
     /** {nama, lisensi, fungsi di aplikasi, sumber, catatan} */
